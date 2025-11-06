@@ -89,12 +89,12 @@ def generate_onnx_graph(model_path, encoder_path, decoder_path, outdir, quant=Tr
 
     print("Exporting decoder to ONNX...")
     encoder_hidden_states = encoder(input_ids, attention_mask)[0]
-    torch.onnx._export(
+    torch.onnx.export(
         decoder,
         (input_ids, encoder_hidden_states, attention_mask),
         decoder_path,
         export_params=True,
-        opset_version=12,
+        opset_version=14,
         input_names=["input_ids", "encoder_hidden_states", "attention_mask"],
         output_names=["decoder_output"],
         dynamic_axes={
