@@ -25,7 +25,7 @@ def quantize(path):
         model_output=path,
         per_channel=True,
         reduce_range=True,
-        activation_type=QuantType.QUInt8,
+        # activation_type=QuantType.QUInt8,
         weight_type=QuantType.QInt8,  # per docs, signed is faster on most CPUs
         optimize_model=True,
     )  # op_types_to_quantize=['MatMul', 'Relu', 'Add', 'Mul'],
